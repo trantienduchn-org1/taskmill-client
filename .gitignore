@@ -1,0 +1,18 @@
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.DS_Store
+.idea
+
+# Local secrets and runtime state
+.env
+*.pem
+.taskmill/

@@ -1,0 +1,135 @@
+[project]
+name = "taskmill-client"
+version = "0.8.0"
+description = "The taskmill client: runs agents on your machine for a taskmill server, and the taskmill command line"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "claude-agent-sdk>=0.2.178",
+    "cryptography>=45.0",
+    "httpx>=0.28.1",
+    "pydantic>=2.0",
+    "pygithub>=2.10.0",
+    "pyjwt>=2.15.1",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+taskmill = "taskmill_client.app.client.main:main"
+taskmill-fa = "taskmill_client.app.fa.main:main"
+taskmill-unattended = "taskmill_client.app.unattended.main:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "taskmill_client"
+
+[dependency-groups]
+dev = [
+    "import-linter>=2.0",
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.4.1",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.17.3",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+files = ["src", "tests"]
+strict = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+log_cli = true
+log_cli_level = "INFO"
+# A hung test fails after 60 s with every thread's stack, not hangs CI.
+timeout = 60
+timeout_method = "thread"
+
+# The hexagonal dependency rule of the `principle-code-architecture-hexagonal` skill: dependencies point inward.
+[tool.importlinter]
+root_packages = ["taskmill_client"]
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Core never imports external I/O, SDK, or framework packages"
+type = "forbidden"
+allow_indirect_imports = true
+source_modules = ["taskmill_client.core"]
+forbidden_modules = [
+    "claude_agent_sdk",
+    "dotenv",
+    "github",
+    "httpx",
+    "pydantic",
+]
+
+[[tool.importlinter.contracts]]
+name = "Domain imports nothing outside the domain"
+type = "forbidden"
+source_modules = ["taskmill_client.core.domain"]
+forbidden_modules = [
+    "taskmill_client.core.port",
+    "taskmill_client.core.service",
+    "taskmill_client.infra",
+    "taskmill_client.app",
+]
+
+[[tool.importlinter.contracts]]
+name = "Ports depend only on the domain"
+type = "forbidden"
+source_modules = ["taskmill_client.core.port"]
+forbidden_modules = [
+    "taskmill_client.core.service",
+    "taskmill_client.infra",
+    "taskmill_client.app",
+]
+
+[[tool.importlinter.contracts]]
+name = "Services never import infra or the application"
+type = "forbidden"
+source_modules = ["taskmill_client.core.service"]
+forbidden_modules = ["taskmill_client.infra", "taskmill_client.app"]
+
+[[tool.importlinter.contracts]]
+name = "Infra never imports services or the application"
+type = "forbidden"
+source_modules = ["taskmill_client.infra"]
+forbidden_modules = ["taskmill_client.core.service", "taskmill_client.app"]
+
+[[tool.importlinter.contracts]]
+name = "Pkg imports nothing else in the codebase"
+type = "forbidden"
+source_modules = ["taskmill_client.pkg"]
+forbidden_modules = [
+    "taskmill_client.core.domain",
+    "taskmill_client.core.port",
+    "taskmill_client.core.service",
+    "taskmill_client.infra",
+    "taskmill_client.app",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only an application's entrypoint imports infra"
+type = "forbidden"
+source_modules = ["taskmill_client.app"]
+forbidden_modules = ["taskmill_client.infra"]
+ignore_imports = [
+    "taskmill_client.app.*.main -> taskmill_client.infra.**",
+]

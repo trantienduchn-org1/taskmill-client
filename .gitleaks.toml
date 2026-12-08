@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Fake secrets that the activity redactor's own tests must redact"
+paths = ['''tests/unit/pkg/test_activity_redactor\.py''']
