@@ -1,6 +1,6 @@
 # taskmill-client
 
-The client for a taskmill server. It provides two independent command-line tools installed together:
+The local client for [Taskmill](https://taskmill.dev) ([docs](https://taskmill.dev/docs)). It connects your local AI coding agents to a Taskmill board and provides two independent command-line tools installed together:
 
 - `taskmill`: user-facing local client CLI (`init`, `up`, `down`, `status`, `logs`, `login`, `admin`).
 - `taskmill-fa`: Front Agent CLI (`login`, `plan wait`, `ask answer`, `gh-token`, `skill install`).
