@@ -1,5 +1,11 @@
 # taskmill-client
 
+**[Website](https://taskmill.dev)** · **[Interactive Demo](https://taskmill.dev/demo)** · **[Docs](https://taskmill.dev/docs)** · **[Watch Demo Video](https://youtu.be/qww9k0s2K3Q)**
+
+[![Taskmill demo: GitHub issue to merged PR](https://img.youtube.com/vi/qww9k0s2K3Q/maxresdefault.jpg)](https://youtu.be/qww9k0s2K3Q)
+
+*Watch a GitHub issue become a merged PR — click to play on YouTube, or explore the [interactive demo](https://taskmill.dev/demo) without signing up.*
+
 The local client for [Taskmill](https://taskmill.dev) ([docs](https://taskmill.dev/docs)). It connects your local AI coding agents to a Taskmill board and provides two independent command-line tools installed together:
 
 - `taskmill`: user-facing local client CLI (`init`, `up`, `down`, `status`, `logs`, `login`, `admin`).
